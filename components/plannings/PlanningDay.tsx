@@ -1,12 +1,25 @@
 import {IPlanningDay, IPlanningParticipants} from '@/interfaces/index'
+import { getLabelDay, getMonthLabelFromInt } from '@/utils/calendar'
+
 
 type PlanningDayProps = {
     day: IPlanningDay
     id: string
     dayNumber: number
 }
-  
+
   export function PlanningDay({day, id, dayNumber}:PlanningDayProps) {
+    const emailTo = "clementinestla@gmail.com"
+    const dateArr = id.split('_');
+    const month = dateArr[1]
+    const year = dateArr[0]
+    const labelDay = getLabelDay(year,month, dayNumber)
+
+    function buildEmailEvent(eventType:string, eventStart:string, eventEnd:string): string{
+      const subject = `[${labelDay} ${dayNumber}/${month}/${year}] ${eventType}`
+      const body = `Bonjour, au sujet de votre session "${eventType}" le ${labelDay} ${dayNumber} ${getMonthLabelFromInt(parseInt(month))} de ${eventStart} à ${eventEnd}`
+      return "mailto:"+emailTo+"?Subject="+subject+"&body="+body
+    }
 
     function getColorType(type:string) {
         switch (type) {
@@ -28,7 +41,7 @@ type PlanningDayProps = {
             return "bg-orange-300"
         }
       }
-      
+
       function getParticipants(participants?: IPlanningParticipants) {
         if (null == participants) {
           return ""
@@ -39,35 +52,37 @@ type PlanningDayProps = {
         }
         return `${available} places`
       }
-      
-      function getLabelDayWithID() {
+
+      /*function getLabelDayWithID() {
         const dateArr = id.split('_');
         return getLabelDay(dateArr[0], dateArr[1]);
-      }
+      }*/
 
-      function getLabelDay(year:string, month:string) {
+      /*function getLabelDay(month:string, year:string) {
         var date = new Date(`${year}/${month}/${dayNumber}`);
         return date.toLocaleDateString("fr-FR", { weekday: 'long' });
-      }
-    
+      }*/
+
     return (<div className="min-h-200 min-w-200 rounded overflow-hidden shadow-lg relative">
-  
+
       <div className="px-6 py-4 pb-16">
         <div className="flex flex-row justify-between">
           <div className="font-bold text-xl mb-2">
-             {getLabelDayWithID()} {dayNumber}
+             {labelDay} {dayNumber}
           </div>
           <div className="text-xs"></div>
         </div>
-  
+
         <ul className={`min-h-32 min-w-32`}>
           {day.events.map((event, i) =>
-            <li key={i} className={`flex flex-col text-center rounded-lg text-beach-grey p-2 mb-2 ${getColorType(event.type)}`}>
+          <a key={i} href={buildEmailEvent(event.type, event.start, event.end)} target="_blank" rel="noopener noreferrer">
+            <li  className={`flex flex-col text-center rounded-lg text-beach-grey p-2 mb-2 ${getColorType(event.type)}`}>
               <span className={`font-semibold`}>
                 {event.type} {event.start} - {event.end}
               </span>
               <span>{event.label} {getParticipants(event.participants)}</span>
             </li>
+            </a>
           )}
         </ul>
       </div>
