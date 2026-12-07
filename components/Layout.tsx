@@ -26,11 +26,6 @@ export const Layout = ({ children, title, metaName, metaDescription}: Props) => 
       url:'/creations'
     },
     {
-      title:'Le projet',
-      url:'/comingsoon'
-    }
-    ,
-    {
       title:'FAQ',
       url:'/faq'
     }
@@ -54,7 +49,7 @@ export const Layout = ({ children, title, metaName, metaDescription}: Props) => 
   return <div>
     <Head>
       <title>{title}</title>
-      <meta charSet="utf-8" />      
+      <meta charSet="utf-8" />
       <link rel="shortcut icon" href="favicon.gif" />
     </Head>
     <header className='mb-4'>
@@ -70,13 +65,13 @@ export const Layout = ({ children, title, metaName, metaDescription}: Props) => 
            return <Link key={id} href={url} target='_blank'>
             <img className='object-contain h-16' src={`/icon_${id}.svg`} alt={`icon reseau social ${id}`} />
           </Link>
-         
+
         })
         }
         </div>
 
         </div>
-        
+
 
       <nav className='flex flex-col text-5xl md:flex-row md:text-2xl md:items-end md:justify-between md:mx-8 md:space-x-6'>
       {navigationUrls.map(({title, url}: any) => {
@@ -85,7 +80,7 @@ export const Layout = ({ children, title, metaName, metaDescription}: Props) => 
          </Link>
         })
         }
-       
+
       </nav>
     </header>
     {children}
