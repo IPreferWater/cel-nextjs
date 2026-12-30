@@ -18,7 +18,7 @@ export const Layout = ({ children, title, metaName, metaDescription}: Props) => 
       url:'/cours'
     },
     {
-      title:'Tarifs réparations',
+      title:'Tarifs',
       url:'/tarifs'
     },
     {

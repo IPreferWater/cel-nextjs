@@ -4,7 +4,7 @@ import {SquaredPaper} from '@/components/tarifs/SquaredPaper'
 
   export default function ReparationsTransformations() {
 
-    const pricesDress = [
+    /*const pricesDress = [
       {
         title:'Ourlet simple',
         price:10
@@ -25,7 +25,7 @@ import {SquaredPaper} from '@/components/tarifs/SquaredPaper'
         title:'Déchirure à réparer',
         price:10
       }
-    ]
+    ]*/
 
     const pricesBroderies = [
       {
@@ -40,21 +40,20 @@ import {SquaredPaper} from '@/components/tarifs/SquaredPaper'
 
     const upcyclingSentences = [
       `Envie de modifier totalement l'aspect de votre vêtement`,
-      `Nous pouvons prendre RDV et en parler ensemble`     
+      `Nous pouvons prendre RDV et en parler ensemble`
     ]
-    
+
 
   return (<Layout title="Clementinestla retouches réparations tarifs"  metaName = "Prix" metaDescription="Liste de prix pour les differentes retouche disponible chez Clementinestla">
     <div className='mb-4'>
-   <Bandeau txt='Tableau des tarifs pour les retouches et réparations'/>
+   <Bandeau txt='Tableau des tarifs'/>
    </div>
    <div className='background-grid-green relative m-6 lg:mx-20 pt-8'>
     <img className='h-24 absolute -top-8 -left-8 object-scale-down' src='/icon_new.svg'/>
     <div className='grid grid-cols-1 md:grid-cols-2 justify-center'>
 
-  <SquaredPaper title='Pantalon Robe Jupe' rotateLeft={true} priceTab={pricesDress} />
   <SquaredPaper title='Broderie' rotateLeft={false} priceTab={pricesBroderies} />
-  
+
 
   </div>
     {/*for now, the last item is centered*/}
@@ -65,6 +64,6 @@ import {SquaredPaper} from '@/components/tarifs/SquaredPaper'
     </div>
 
 
-   
+
   </Layout>)
 }
